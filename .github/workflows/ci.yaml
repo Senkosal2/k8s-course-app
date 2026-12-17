@@ -20,10 +20,10 @@ jobs:
             echo "IMAGE=$IMAGE" >> $GITHUB_ENV
             echo "TAG=$TAG" >> $GITHUB_ENV
             echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u $GITHUB_ACTOR --password-stdin
-            doker build -t $IMAGE:$TAG app/
+            docker build -t $IMAGE:$TAG app/
         - name: Scan
           run: |
             curl -sFL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
-            trivy image --exist-code 1 --serverity CRITICAL --ignore-unfixed $IMAGE:$TAG
+            trivy image --exist-code 1 --severity CRITICAL --ignore-unfixed $IMAGE:$TAG
         - name: Push
           run: docker push $IMAGE:$TAG
